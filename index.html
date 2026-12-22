@@ -5,8 +5,7 @@
 <meta name="theme-color" content="#101722"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ЧПУ справочник">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <title>ЧПУ — карманный справочник</title>
-<link rel="stylesheet" href="style.css">
-
+<link rel="stylesheet" href="style.css?v=cards-layout-2">
 </head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">ЧПУ</div><div><div class="eyebrow">карманный справочник</div><h1>G-коды · M-коды · циклы · параметры</h1></div></div><div class="top-actions"><button class="topbtn" id="themeBtn" type="button">Светлая тема</button><button class="topbtn" id="installBtn">На экран +</button></div></header>
@@ -17,11 +16,7 @@
 <section class="cycle-panel hide" id="cyclePanel">
   <div class="cycle-banner"><div class="cycle-kicker">SINUMERIK 840D</div><h2>Технологические циклы</h2><p>15 циклов из таблицы руководства: фрезерование, сверление, растачивание и резьба. Выбери тип операции или найди цикл по номеру.</p></div>
   <div class="cycle-categories" id="cycleCategories">
-    <button class="cycle-chip active" data-cycle-group="all">Все циклы</button>
-    <button class="cycle-chip" data-cycle-group="Фрезерование">Фрезерование</button>
-    <button class="cycle-chip" data-cycle-group="Сверление">Сверление</button>
-    <button class="cycle-chip" data-cycle-group="Растачивание">Растачивание</button>
-    <button class="cycle-chip" data-cycle-group="Резьба">Резьба</button>
+    <button class="cycle-chip active" data-cycle-group="all">Все циклы</button><button class="cycle-chip" data-cycle-group="Фрезерование">Фрезерование</button><button class="cycle-chip" data-cycle-group="Сверление">Сверление</button><button class="cycle-chip" data-cycle-group="Растачивание">Растачивание</button><button class="cycle-chip" data-cycle-group="Резьба">Резьба</button>
   </div>
   <div class="cycle-note">В предоставленной таблице указаны названия циклов, но не их аргументы. Поэтому карточки показывают назначение и условное обозначение вызова, а не готовые кадры для станка. Параметры сверяй с руководством именно своей версии SINUMERIK 840D.</div>
 </section>
