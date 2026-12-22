@@ -30,13 +30,21 @@ function render(){
   });
   document.getElementById('count').textContent=arr.length+(isCycleView?' циклов':' команд');
   document.getElementById('listTitle').textContent=isCycleView?'Циклы SINUMERIK 840D':kind==='G'?'G-коды':kind==='M'?'M-коды':'Справочник команд';
-  cards.innerHTML=arr.length?arr.map(x=>{
+  if(!arr.length){
+    cards.innerHTML='<div class="empty">Ничего не найдено. Попробуй изменить запрос или фильтры.</div>';
+    return;
+  }
+  const cardMarkup=arr.map(x=>{
     const isCycle=x.code.startsWith('CYCLE');
     const details=isCycle
       ? `<div class="cycle-label">${x.group}</div><div class="kv"><span class="k">Назначение</span><span class="v">${x.name}</span></div><div class="kv"><span class="k">Вызов</span><span class="v"><div class="cycle-call">${x.example}</div></span></div><div class="kv"><span class="k">Параметры</span><span class="v">${x.params}</span></div><div class="kv"><span class="k">Стойка</span><span class="v">SINUMERIK 840D</span></div><div class="warn">⚠ ${x.warning}</div>`
       : `<div class="kv"><span class="k">Параметры</span><span class="v">${x.params}</span></div><div class="kv"><span class="k">Пример</span><span class="v"><div class="example">${x.example}</div></span></div><div class="kv"><span class="k">Совместимость</span><span class="v">${x.controls}</span></div><div class="warn">⚠ ${x.warning}</div>`;
     return `<details class="item"><summary><span class="code${isCycle?' cycle-code':''}">${x.code}</span><span><span class="itemtitle">${x.name}</span><span class="sub">${isCycle?x.group+' · SINUMERIK 840D':x.type+' · '+x.controls}</span></span><span class="chev">⌄</span></summary><div class="detail">${details}</div></details>`;
-  }).join(''):'<div class="empty">Ничего не найдено. Попробуй изменить запрос или фильтры.</div>';
+  });
+  const columnCount=window.matchMedia('(min-width:1280px)').matches?3:window.matchMedia('(min-width:760px)').matches?2:1;
+  const columns=Array.from({length:columnCount},()=>[]);
+  cardMarkup.forEach((html,index)=>columns[index%columnCount].push(html));
+  cards.innerHTML=columns.map(items=>`<div class="card-column">${items.join('')}</div>`).join('');
 }
 function renderParams(){document.getElementById('paramRows').innerHTML=params.filter(p=>!search.value||p.join(' ').toLowerCase().includes(search.value.toLowerCase())).map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td><code>${p[2]}</code></td><td>${p[3]}</td></tr>`).join('')}
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
