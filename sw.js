@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cnc-book-modular-v1';
+const CACHE_NAME = 'cnc-book-modular-v2';
 const ASSETS = ['./', './index.html', './style.css', './js/app.js', './js/data.js', './manifest.webmanifest', './icon-180.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));

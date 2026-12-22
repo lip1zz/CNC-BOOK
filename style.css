@@ -82,3 +82,64 @@ html[data-layout="desktop"] .searchbox{position:relative}
 :root[data-theme="light"] .sub,:root[data-theme="light"] .muted{color:var(--muted)}
 .top-actions{display:flex;gap:8px;align-items:center}
 @media(max-width:480px){.top-actions{gap:5px}.top-actions .topbtn{padding:8px 9px;font-size:12px}}
+
+/* Светлая тема: переопределяем не только background-color, но и исходные градиенты. */
+:root[data-theme="light"] .hero {
+  background: linear-gradient(135deg, #e7f1fa, #ffffff);
+  border-color: #c8d9e8;
+}
+:root[data-theme="light"] .hero h2,
+:root[data-theme="light"] .cycle-banner h2 {
+  color: #172333;
+}
+:root[data-theme="light"] .hero p,
+:root[data-theme="light"] .cycle-banner p {
+  color: #52677b;
+}
+:root[data-theme="light"] .cycle-banner {
+  background: linear-gradient(135deg, #e8f2fa, #ffffff);
+  border-color: #c8d9e8;
+}
+:root[data-theme="light"] .cycle-kicker {
+  color: #17699f;
+}
+:root[data-theme="light"] .pill {
+  background: #e8f2fa;
+  color: #245a7c;
+  border-color: #c5dceb;
+}
+:root[data-theme="light"] .install {
+  color: #33475b;
+}
+:root[data-theme="light"] .install b {
+  color: #172333;
+}
+:root[data-theme="light"] .cycle-note {
+  background: #fff7e6;
+  color: #72531b;
+  border-left-color: #c18a25;
+}
+:root[data-theme="light"] .cycle-label {
+  background: #e8f3fb;
+  color: #175d8a;
+  border-color: #bdd7e9;
+}
+:root[data-theme="light"] .warn {
+  background: #fff4df;
+  color: #80520d;
+}
+:root[data-theme="light"] .example,
+:root[data-theme="light"] .cycle-call {
+  background: #f1f5f9;
+  color: #155b87;
+  border-color: #d2dde8;
+}
+:root[data-theme="light"] .code {
+  background: #e8f3fb;
+  color: #17699f;
+  border-color: #c4dced;
+}
+:root[data-theme="light"] .footer {
+  color: #607184;
+}
+
