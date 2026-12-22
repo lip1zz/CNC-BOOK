@@ -90,6 +90,10 @@ search.oninput=()=>{render();renderParams()};machine.onchange=render;control.onc
 document.getElementById('hideHelp').onclick=()=>document.getElementById('iosHelp').classList.add('hide');
 let deferredPrompt;
 const desktopQuery=window.matchMedia('(min-width:760px)');
+const installHelpDismissKey='cnc-book-install-help-dismissed';
+function isInstallHelpDismissed(){
+  try{return localStorage.getItem(installHelpDismissKey)==='1'}catch(e){return false}
+}
 function applyDeviceLayout(){
   const desktop=desktopQuery.matches;
   document.documentElement.dataset.layout=desktop?'desktop':'mobile';
@@ -101,9 +105,15 @@ function applyDeviceLayout(){
     help.classList.add('hide');
   }else{
     install.textContent='На экран +';
-    help.innerHTML='<b>Добавить на экран iPhone:</b> открой сайт в Safari → нажми «Поделиться» → «На экран Домой» → «Добавить». После размещения справочник открывается как отдельное приложение. <button class="smallbtn" id="hideHelp">Понятно</button>';
+    help.innerHTML='<b>Добавить на экран iPhone:</b> открой сайт в Safari → нажми «Поделиться» → «На экран Домой» → «Добавить». После размещения справочник открывается как отдельное приложение. <button class="smallbtn" id="hideHelp">Понятно</button> <button class="smallbtn" id="hideHelpForever" type="button">Больше не показывать</button>';
+    help.classList.toggle('hide',isInstallHelpDismissed());
   }
   document.getElementById('hideHelp').onclick=()=>help.classList.add('hide');
+  const hideForever=document.getElementById('hideHelpForever');
+  if(hideForever)hideForever.onclick=()=>{
+    try{localStorage.setItem(installHelpDismissKey,'1')}catch(e){}
+    help.classList.add('hide');
+  };
 }
 applyDeviceLayout();
 if(desktopQuery.addEventListener)desktopQuery.addEventListener('change',()=>{applyDeviceLayout();render()});
