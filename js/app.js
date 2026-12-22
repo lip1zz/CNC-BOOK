@@ -43,6 +43,8 @@ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
   kind=b.dataset.kind;
   document.querySelectorAll('[data-kind]').forEach(z=>z.classList.toggle('active',z===b));
   if(kind==='CYCLE'){
+    // Циклы в этой базе относятся к SINUMERIK. Сбрасываем несовместимый фильтр стойки.
+    control.value='all';
     cycleGroup='all';
     document.querySelectorAll('[data-cycle-group]').forEach(z=>z.classList.toggle('active',z.dataset.cycleGroup==='all'));
   }
@@ -76,6 +78,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   ['codes','params','notes'].forEach(v=>document.getElementById(v+'View').classList.toggle('hide',v!==view));
   document.getElementById('cyclePanel').classList.add('hide');
   if(view==='params')renderParams();
+  else if(view==='codes')render();
 });
 search.oninput=()=>{render();renderParams()};machine.onchange=render;control.onchange=render;document.getElementById('hideHelp').onclick=()=>document.getElementById('iosHelp').classList.add('hide');
 let deferredPrompt;
