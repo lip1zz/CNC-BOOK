@@ -22,3 +22,10 @@ html[data-layout="desktop"] .searchbox{position:relative}@media (max-width:759px
 /* FIX v3: keep the original grid and prevent each card from stretching to its row height. */
 .cards{align-items:start}
 .cards > .item{align-self:start;height:max-content;min-width:0}
+
+/* FIX v4: independent vertical card columns. Expanding one card only moves cards below it in the same column. */
+#codesView .cards{display:grid;grid-template-columns:1fr;align-items:start;gap:14px}
+#codesView .cards > .card-column{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0}
+#codesView .cards > .card-column > .item{width:100%;height:max-content;align-self:stretch}
+@media(min-width:760px){#codesView .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){#codesView .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
